@@ -215,6 +215,23 @@ h2 { font-size: 1.25rem; font-weight: 600; line-height: 1.25; letter-spacing: -.
 .contact .resume-text { margin-top: .5rem; font-size: .8125rem; color: var(--muted-foreground); }
 .footer-mark { display: block; width: 1.5rem; height: .375rem; margin-inline: auto; border-radius: 999px; background: var(--foreground); }
 
+body::after {
+  content: "";
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 1;
+  height: calc(5.5rem + env(safe-area-inset-bottom));
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent, var(--background));
+}
+@supports (backdrop-filter: blur(1px)) and (mask-image: linear-gradient(transparent, black)) {
+  body::after {
+    background: color-mix(in srgb, var(--background) 84%, transparent);
+    backdrop-filter: blur(12px);
+    mask-image: linear-gradient(to bottom, transparent, black);
+  }
+}
+
 .dock {
   position: fixed;
   left: 50%;
