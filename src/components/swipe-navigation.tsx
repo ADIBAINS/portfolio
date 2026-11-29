@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname, useRouter } from "next/navigation";
-import { useRef, type ReactNode, type TouchEvent } from "react";
+import { useLayoutEffect, useRef, type ReactNode, type TouchEvent } from "react";
 
 const pages = ["/", "/quotes/", "/resume/"];
 const edgeMargin = 24;
@@ -12,6 +12,24 @@ export function SwipeNavigation({ children }: { children: ReactNode }) {
   const router = useRouter();
   const page = pages.indexOf(pathname.endsWith("/") ? pathname : pathname + "/");
   const start = useRef<{ id: number; x: number; y: number } | null>(null);
+  const swipe = useRef<{ destination: number; direction: number } | null>(null);
+  const content = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    const pending = swipe.current;
+    if (!pending) return;
+    swipe.current = null;
+    if (pending.destination !== page || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const element = content.current;
+    if (!element) return;
+    const easing = getComputedStyle(element).getPropertyValue("--ease-out").trim();
+    const animation = element.animate(
+      [{ transform: `translateX(${pending.direction * 28}vw)`, opacity: .72 }, { transform: "translateX(0)", opacity: 1 }],
+      { duration: 280, easing },
+    );
+    return () => animation.cancel();
+  }, [page]);
 
   function handleStart(event: TouchEvent<HTMLDivElement>) {
     start.current = null;
@@ -50,12 +68,16 @@ export function SwipeNavigation({ children }: { children: ReactNode }) {
     const y = touch.clientY - origin.y;
     if (Math.abs(x) < swipeDistance || Math.abs(x) < Math.abs(y) * 1.5) return;
 
-    const destination = pages[page + (x < 0 ? 1 : -1)];
-    if (destination) router.push(destination);
+    const direction = x < 0 ? 1 : -1;
+    const destination = page + direction;
+    if (!pages[destination]) return;
+    swipe.current = { destination, direction };
+    router.push(pages[destination]);
   }
 
   return (
     <div
+      ref={content}
       className={page === -1 ? undefined : "swipe-pages"}
       onTouchStart={handleStart}
       onTouchMove={handleMove}

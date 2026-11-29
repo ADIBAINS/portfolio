@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     icon: { url: "/assets/mobius-favicon.png", type: "image/png", sizes: "64x64" },
     apple: { url: "/assets/mobius-app-192.png", type: "image/png", sizes: "192x192" },
   },
-  appleWebApp: { capable: true, statusBarStyle: "black-translucent" },
+  appleWebApp: { capable: true, title: "Adi", statusBarStyle: "black-translucent" },
 };
 
 export const viewport: Viewport = { themeColor: "#09090b", viewportFit: "cover" };

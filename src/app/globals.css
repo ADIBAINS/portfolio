@@ -100,7 +100,21 @@ body {
 }
 .site-page > * + * { margin-top: 2.5rem; }
 .swipe-pages { touch-action: pan-y pinch-zoom; }
-.resume-intro { margin-block: .5rem 1rem; color: var(--muted-foreground); }
+.resume-page > * + * { margin-top: 1.25rem; }
+.resume-page header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+}
+.resume-preview {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: .5rem;
+}
 .intro {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
