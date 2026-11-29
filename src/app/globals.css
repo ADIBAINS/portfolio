@@ -387,7 +387,7 @@ body::after {
   }
   .intro > *, .site-page section > h2, .prose, .profile-list > li,
   .updates > p, .subscribe-form, .skills, .contact, .arrive {
-    animation: blur-fade 520ms var(--ease-out) backwards;
+    animation: blur-fade 460ms var(--ease-out) backwards;
     animation-delay: var(--reveal-delay, 40ms);
   }
   .intro > img { --reveal-delay: 80ms; }
@@ -420,7 +420,7 @@ body::after {
     to { opacity: 1; transform: scale(1); }
   }
   .intro > .profile-avatar {
-    animation: app-mark-enter 480ms var(--ease-out);
+    animation: app-mark-enter 420ms var(--ease-out);
   }
 }
 @media (hover: none) {
