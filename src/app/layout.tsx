@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { ProfileDock } from "@/components/profile-dock";
 import "./globals.css";
@@ -6,8 +6,15 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: { default: "Adil Bains", template: "%s · Adil Bains" },
   description: "Adil Bains, a computer science student in Delhi building backend systems, search tools, and developer software.",
-  icons: { icon: { url: "/assets/mobius-favicon.png", type: "image/png", sizes: "64x64" } },
+  manifest: "/manifest.webmanifest",
+  icons: {
+    icon: { url: "/assets/mobius-favicon.png", type: "image/png", sizes: "64x64" },
+    apple: { url: "/assets/mobius-app-192.png", type: "image/png", sizes: "192x192" },
+  },
+  appleWebApp: { capable: true, statusBarStyle: "black-translucent" },
 };
+
+export const viewport: Viewport = { themeColor: "#09090b", viewportFit: "cover" };
 
 const initializeTheme = "try{if(localStorage.getItem('portfolio-theme')==='light')document.documentElement.dataset.theme='light'}catch{}";
 
