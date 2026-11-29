@@ -224,7 +224,8 @@ h2 { font-size: 1.25rem; font-weight: 600; line-height: 1.25; letter-spacing: -.
   display: flex;
   align-items: center;
   gap: .125rem;
-  padding: .375rem;
+  height: 3.5rem;
+  padding-inline: .25rem;
   border: 1px solid var(--border);
   border-radius: 999px;
   background: var(--dock);
@@ -258,7 +259,7 @@ h2 { font-size: 1.25rem; font-weight: 600; line-height: 1.25; letter-spacing: -.
 .dock-item { position: relative; display: grid; place-items: center; }
 .dock-item > :is(a, button) {
   position: relative;
-  width: 100%;
+  width: min(100%, 3rem);
   height: auto;
   aspect-ratio: 1;
   border-radius: 50%;
@@ -357,7 +358,7 @@ h2 { font-size: 1.25rem; font-weight: 600; line-height: 1.25; letter-spacing: -.
 }
 @media (max-width: 23rem) {
   .site-page { width: calc(100% - 2.5rem); }
-  .dock { gap: 0; padding-inline: .25rem; }
+  .dock { gap: 0; }
   .dock-item { max-width: 2.375rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
