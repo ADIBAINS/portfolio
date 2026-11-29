@@ -18,7 +18,7 @@ export default function HomePage() {
         <Image
           className="profile-avatar"
           src={profile.avatar}
-          alt="Illustrated retro computer with a green terminal prompt"
+          alt="Silver Möbius strip sculpture on a charcoal background"
           width={112}
           height={112}
           priority

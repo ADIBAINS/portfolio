@@ -6,7 +6,7 @@ export const profile = {
   github: "https://github.com/ADIBAINS",
   linkedin: "https://www.linkedin.com/in/adibains/",
   resume: "/assets/adil-bains-resume.pdf",
-  avatar: "/assets/terminal-avatar.webp",
+  avatar: "/assets/mobius-avatar.webp",
   skills: ["python", "go", "typescript", "sql", "fastapi", "postgres", "redis", "kafka", "docker", "kubernetes", "aws"],
 };
 
