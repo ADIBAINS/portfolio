@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { ProfileDock } from "@/components/profile-dock";
+import { SwipeNavigation } from "@/components/swipe-navigation";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -24,7 +25,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <head><script dangerouslySetInnerHTML={{ __html: initializeTheme }} /></head>
       <body>
         <a className="skip-link" href="#main">Skip to content</a>
-        {children}
+        <SwipeNavigation>{children}</SwipeNavigation>
         <ProfileDock />
       </body>
     </html>

@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import Link from "next/link";
 import { useRef, type ReactNode } from "react";
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform, type MotionValue } from "framer-motion";
 import { Quote, FileText, Github, House, Linkedin, Mail, Moon, Sun } from "lucide-react";
@@ -39,7 +40,7 @@ export function ProfileDock() {
   const links = [
     { label: "Home", href: "/", icon: House },
     { label: "Favorite quotes", href: "/quotes/", icon: Quote },
-    { label: "Résumé", href: profile.resume, icon: FileText, newTab: true },
+    { label: "Résumé", href: "/resume/", icon: FileText },
     { label: "GitHub", href: profile.github, icon: Github },
     { label: "LinkedIn", href: profile.linkedin, icon: Linkedin },
     { label: "Email", href: "mailto:" + profile.email, icon: Mail },
@@ -65,18 +66,16 @@ export function ProfileDock() {
       }}
       onPointerLeave={() => pointer.set(Infinity)}
     >
-      {links.map(({ label, href, icon: Icon, newTab }) => (
+      {links.map(({ label, href, icon: Icon }) => (
         <DockItem key={label} label={label} pointer={pointer}>
-          <a
+          <Link
             className={button}
             href={href}
             aria-label={label}
             aria-current={href.startsWith("/") && href.replace(/\/$/, "") === currentPath ? "page" : undefined}
-            target={newTab ? "_blank" : undefined}
-            rel={newTab ? "noopener" : undefined}
           >
             <Icon size={16} aria-hidden="true" />
-          </a>
+          </Link>
         </DockItem>
       ))}
       <DockItem label="Theme" pointer={pointer}>

@@ -99,6 +99,8 @@ body {
   padding-block: calc(2.75rem + env(safe-area-inset-top)) 8rem;
 }
 .site-page > * + * { margin-top: 2.5rem; }
+.swipe-pages { touch-action: pan-y pinch-zoom; }
+.resume-intro { margin-block: .5rem 1rem; color: var(--muted-foreground); }
 .intro {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -387,7 +389,7 @@ body::after {
   }
   .intro > *, .site-page section > h2, .prose, .profile-list > li,
   .updates > p, .subscribe-form, .skills, .contact, .arrive {
-    animation: blur-fade 460ms var(--ease-out) backwards;
+    animation: blur-fade 720ms var(--ease-out) backwards;
     animation-delay: var(--reveal-delay, 40ms);
   }
   .intro > img { --reveal-delay: 80ms; }
@@ -420,7 +422,7 @@ body::after {
     to { opacity: 1; transform: scale(1); }
   }
   .intro > .profile-avatar {
-    animation: app-mark-enter 420ms var(--ease-out);
+    animation: app-mark-enter 720ms var(--ease-out);
   }
 }
 @media (hover: none) {
