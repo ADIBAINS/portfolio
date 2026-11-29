@@ -1,10 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Mail } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { DelhiTime } from "@/components/delhi-time";
 import { ProfileRow } from "@/components/profile-row";
+import { SubscribeForm } from "@/components/subscribe-form";
 import { Badge } from "@/components/ui/badge";
-import { buttonVariants } from "@/components/ui/button";
 import { education, profile, projects } from "@/lib/profile";
 
 export default function HomePage() {
@@ -45,10 +45,9 @@ export default function HomePage() {
       </section>
 
       <section className="updates" aria-labelledby="updates">
-        <h2 id="updates">get in touch</h2>
-        <a className={buttonVariants()} href={"mailto:" + profile.email}>
-          <Mail size={16} aria-hidden="true" /> {profile.email}
-        </a>
+        <h2 id="updates">stay updated</h2>
+        <p id="subscribe-help">Request project updates from your email app.</p>
+        <SubscribeForm />
       </section>
 
       <section aria-labelledby="skills">
