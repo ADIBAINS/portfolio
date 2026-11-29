@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Github } from "lucide-react";
+import { ArrowUpRight, Mail } from "lucide-react";
 import { DelhiTime } from "@/components/delhi-time";
 import { ProfileRow } from "@/components/profile-row";
 import { Badge } from "@/components/ui/badge";
@@ -45,9 +45,10 @@ export default function HomePage() {
       </section>
 
       <section className="updates" aria-labelledby="updates">
-        <h2 id="updates">stay updated</h2>
-        <p>Follow what I’m building on GitHub.</p>
-        <a className={buttonVariants()} href={profile.github}><Github size={16} aria-hidden="true" /> Follow on GitHub</a>
+        <h2 id="updates">get in touch</h2>
+        <a className={buttonVariants()} href={"mailto:" + profile.email}>
+          <Mail size={16} aria-hidden="true" /> {profile.email}
+        </a>
       </section>
 
       <section aria-labelledby="skills">

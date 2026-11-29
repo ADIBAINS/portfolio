@@ -184,8 +184,7 @@ h2 { font-size: 1.25rem; font-weight: 600; line-height: 1.25; letter-spacing: -.
 .entry-description a { display: inline-flex; align-items: center; gap: .25rem; margin-top: .25rem; }
 
 .updates { text-align: center; padding-block: .25rem; }
-.updates p { color: var(--muted-foreground); margin-block: .25rem 1rem; }
-.updates > a { width: min(100%, 23rem); }
+.updates > a { width: min(100%, 23rem); margin-top: .75rem; }
 .skills { display: flex; flex-wrap: wrap; gap: .25rem; margin-top: .875rem; list-style: none; }
 .contact { margin-top: 5.75rem; text-align: center; color: var(--muted-foreground); }
 .contact p { margin-top: 1rem; }
@@ -234,8 +233,17 @@ h2 { font-size: 1.25rem; font-weight: 600; line-height: 1.25; letter-spacing: -.
   background: currentColor;
 }
 .dock-item { position: relative; display: grid; place-items: center; }
-.dock-item > :is(a, button) { width: 100%; position: relative; }
-.dock-item > :is(a, button):active { background: var(--muted); }
+.dock-item > :is(a, button) {
+  position: relative;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transition: background-color 140ms ease-out;
+}
+.dock-item > :is(a, button):is(:focus-visible, :active) {
+  background-color: color-mix(in srgb, var(--foreground) 13%, transparent);
+}
 .dock-item:nth-child(4)::before,
 .dock-item:last-child::before {
   position: absolute;
@@ -306,6 +314,9 @@ h2 { font-size: 1.25rem; font-weight: 600; line-height: 1.25; letter-spacing: -.
   .entry summary:hover .row-title svg { opacity: 1; }
   .entry summary:hover .row-title, .prose a:hover, .contact a:hover { color: var(--ring); }
   .dock-item:hover .dock-label { opacity: 1; transform: translate(-50%, 0); transition-delay: 400ms; }
+  .dock-item > :is(a, button):hover {
+    background-color: color-mix(in srgb, var(--foreground) 13%, transparent);
+  }
 }
 @media (min-width: 40rem) {
   .site-page { padding-top: 5.5rem; }
@@ -331,7 +342,7 @@ h2 { font-size: 1.25rem; font-weight: 600; line-height: 1.25; letter-spacing: -.
     to { opacity: 1; transform: translateY(0); filter: blur(0); }
   }
   .intro > *, .site-page section > h2, .prose, .profile-list > li,
-  .updates > p, .updates > a, .skills, .contact, .arrive {
+  .updates > a, .skills, .contact, .arrive {
     animation: blur-fade 400ms var(--ease-out) backwards;
     animation-delay: var(--reveal-delay, 40ms);
   }
@@ -357,7 +368,7 @@ h2 { font-size: 1.25rem; font-weight: 600; line-height: 1.25; letter-spacing: -.
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .dock-label, .row-title svg { transition: none; }
+  .dock-item > :is(a, button), .dock-label, .row-title svg { transition: none; }
 }
 @media (hover: none) {
   .row-title svg { opacity: .65; }
