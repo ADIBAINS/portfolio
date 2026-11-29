@@ -100,6 +100,10 @@ body {
 }
 .site-page > * + * { margin-top: 2.5rem; }
 .swipe-pages { touch-action: pan-y pinch-zoom; }
+.swipe-pages[data-swiped] { --reveal-animation: none; }
+@media (any-pointer: fine) {
+  html:has(.swipe-pages) { overscroll-behavior-x: none; }
+}
 .resume-page > * + * { margin-top: 1.25rem; }
 .resume-page header {
   display: flex;
@@ -403,7 +407,7 @@ body::after {
   }
   .intro > *, .site-page section > h2, .prose, .profile-list > li,
   .updates > p, .subscribe-form, .skills, .contact, .arrive {
-    animation: blur-fade 720ms var(--ease-out) backwards;
+    animation: var(--reveal-animation, blur-fade) 720ms var(--ease-out) backwards;
     animation-delay: var(--reveal-delay, 40ms);
   }
   .intro > img { --reveal-delay: 80ms; }
@@ -436,7 +440,7 @@ body::after {
     to { opacity: 1; transform: scale(1); }
   }
   .intro > .profile-avatar {
-    animation: app-mark-enter 720ms var(--ease-out);
+    animation: var(--reveal-animation, app-mark-enter) 720ms var(--ease-out);
   }
 }
 @media (hover: none) {
