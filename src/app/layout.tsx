@@ -6,7 +6,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: { default: "Adil Bains", template: "%s · Adil Bains" },
   description: "Adil Bains, a computer science student in Delhi building backend systems, search tools, and developer software.",
-  icons: { icon: "/assets/icon.png" },
+  icons: { icon: { url: "/assets/mobius-favicon.png", type: "image/png", sizes: "64x64" } },
 };
 
 const initializeTheme = "try{if(localStorage.getItem('portfolio-theme')==='light')document.documentElement.dataset.theme='light'}catch{}";
