@@ -3,7 +3,7 @@
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useLayoutEffect, useRef, type ReactNode, type TouchEvent } from "react";
 
-const pages = ["/", "/quotes/", "/resume/"];
+const pages = ["/", "/quotes/", "/resume/", "/blog/"];
 const edgeMargin = 24;
 const axisThreshold = 8;
 const swipeDistance = 52;

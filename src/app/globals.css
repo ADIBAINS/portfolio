@@ -262,6 +262,8 @@ body::after {
   display: flex;
   align-items: center;
   gap: .125rem;
+  width: max-content;
+  max-width: calc(100% - 0.5rem);
   height: 3.5rem;
   padding-inline: .25rem;
   border: 1px solid var(--border);
@@ -285,7 +287,7 @@ body::after {
   border-radius: inherit;
   box-shadow: 0 0 22px 2px color-mix(in srgb, var(--foreground) 5%, transparent);
 }
-.dock-item > a[aria-current="page"]::after {
+.dock-item > a[aria-current]::after {
   content: "";
   position: absolute;
   bottom: 1px;
@@ -294,9 +296,13 @@ body::after {
   border-radius: 50%;
   background: currentColor;
 }
-.dock-item { position: relative; display: grid; place-items: center; }
+.dock-item { width: 2.5rem; position: relative; display: grid; place-items: center; }
+.dock-item > :is(a, button)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
 .dock-item > :is(a, button) {
-  position: relative;
   width: min(100%, 3rem);
   height: auto;
   aspect-ratio: 1;
@@ -306,7 +312,7 @@ body::after {
 .dock-item > :is(a, button):is(:focus-visible, :active) {
   background-color: color-mix(in srgb, var(--foreground) 13%, transparent);
 }
-.dock-item:nth-child(4)::before,
+.dock-item:nth-child(5)::before,
 .dock-item:last-child::before {
   position: absolute;
   content: "";
@@ -374,6 +380,11 @@ body::after {
   text-underline-offset: .2em;
 }
 
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .dock-item { transition: width 160ms var(--ease-out); }
+  .dock-item:hover { width: 3.75rem; }
+  .dock-item:hover + .dock-item, .dock-item:has(+ .dock-item:hover) { width: 3rem; }
+}
 @media (hover: hover) {
   .entry summary:hover .row-title svg { opacity: 1; }
   .entry summary:hover .row-title, .prose a:hover, .contact a:hover { color: var(--ring); }

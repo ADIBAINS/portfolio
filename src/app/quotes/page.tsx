@@ -4,44 +4,23 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Favorite quotes",
-  description: "A selection of lines on art, love, war, and spirituality.",
+  description: "Two favorite passages from geopolitics and the Rigveda.",
 };
 
 const quotes = [
   {
-    theme: "Art",
-    text: "To affect the quality of the day, that is the highest of arts.",
-    credit: "Henry David Thoreau",
-    work: "Walden",
-    source: "https://henrythoreau.org/walden/chapter02-where_i_lived.html",
-  },
-  {
-    theme: "Love",
-    text: "Love looks not with the eyes but with the mind;",
-    credit: "William Shakespeare",
-    work: "A Midsummer Night’s Dream, 1.1",
-    source: "https://www.folger.edu/explore/shakespeares-works/a-midsummer-nights-dream/read/1/1/",
-  },
-  {
-    theme: "War",
-    text: "The subject of it is War, and the pity of War. The Poetry is in the pity.",
-    credit: "Wilfred Owen",
-    work: "Preface to Poems",
-    source: "https://en.wikisource.org/wiki/Page:Poems_(Owen,_1920).djvu/15",
-  },
-  {
-    theme: "Spirituality",
-    text: "Such equanimity is called Yog.",
-    sanskrit: "समत्वं योग उच्यते",
-    credit: "Translated by Swami Mukundananda",
-    work: "Bhagavad Gita 2.48",
-    source: "https://www.holy-bhagavad-gita.org/chapter/2/verse/48/",
+    theme: "Geopolitics",
+    text: "We have no eternal allies, and we have no perpetual enemies. Our interests are eternal and perpetual …",
+    credit: "Lord Palmerston",
+    work: "House of Commons, 1 March 1848",
+    source: "https://api.parliament.uk/historic-hansard/commons/1848/mar/01/treaty-of-adrianople-charges-against.",
   },
   {
     theme: "Creation",
-    text: "Who verily knows and who can here declare it, whence it was born and whence comes this creation?",
+    text: "Whose eye controls this world in highest heaven, he verily knows it, or perhaps he knows not.",
+    sanskrit: "यो अस्याध्यक्षः परमे व्योमन्त्सो अङ्ग वेद यदि वा न वेद॥७॥",
     credit: "Translated by Ralph T. H. Griffith",
-    work: "Rigveda 10.129.6",
+    work: "Nāsadīya Sūkta, Rigveda 10.129.7",
     source: "https://sacred-texts.com/book/the-rig-veda/rig-veda-book-10-hymn-cxxix-creation",
   },
 ];

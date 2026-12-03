@@ -30,7 +30,7 @@ export default function HomePage() {
         <div className="prose">
           <p>I’m a CS student at MSIT in Delhi. I build search tools and backend systems.</p>
           <p>Recent projects range from finding internships in Telegram to recovering jobs when a worker goes offline.</p>
-          <p><Link href="/quotes/">My favorite quotes</Link></p>
+          <p><Link href="/quotes/">My favorite quotes</Link> · <Link href="/blog/">Blog</Link></p>
         </div>
       </section>
 

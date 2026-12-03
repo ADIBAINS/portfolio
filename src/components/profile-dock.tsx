@@ -2,45 +2,34 @@
 
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { useRef, type ReactNode } from "react";
-import { motion, useMotionValue, useReducedMotion, useSpring, useTransform, type MotionValue } from "framer-motion";
-import { Quote, FileText, Github, House, Linkedin, Mail, Moon, Sun } from "lucide-react";
+import type { ReactNode } from "react";
+import { BookOpen, Quote, FileText, Github, House, Linkedin, Mail, Moon, Sun } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { profile } from "@/lib/profile";
 
-function DockItem({ label, pointer, children }: {
-  label: string;
-  pointer: MotionValue<number>;
-  children: ReactNode;
-}) {
-  const item = useRef<HTMLDivElement>(null);
-  const reduceMotion = useReducedMotion();
-  const diameter = useSpring(
-    useTransform(pointer, position => {
-      if (!item.current || reduceMotion || !Number.isFinite(position)) return 40;
-      const { left, width } = item.current.getBoundingClientRect();
-      const distance = Math.abs(position - (left + width / 2));
-      return 40 + 20 * Math.max(0, 1 - distance / 140);
-    }),
-    { mass: .1, stiffness: 150, damping: 12 },
-  );
+function currentLocation(href: string, path: string) {
+  if (!href.startsWith("/")) return undefined;
+  if (href.replace(/\/$/, "") === path) return "page";
+  if (href !== "/" && path.startsWith(href)) return "location";
+}
 
+function DockItem({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <motion.div ref={item} className="dock-item" style={{ width: diameter }}>
+    <div className="dock-item">
       {children}
       <span className="dock-label" aria-hidden="true">{label}</span>
-    </motion.div>
+    </div>
   );
 }
 
 export function ProfileDock() {
-  const pointer = useMotionValue(Infinity);
   const currentPath = usePathname().replace(/\/$/, "");
   const button = buttonVariants({ variant: "ghost", size: "icon" });
   const links = [
     { label: "Home", href: "/", icon: House },
     { label: "Favorite quotes", href: "/quotes/", icon: Quote },
     { label: "Résumé", href: "/resume/", icon: FileText },
+    { label: "Blog", href: "/blog/", icon: BookOpen },
     { label: "GitHub", href: profile.github, icon: Github },
     { label: "LinkedIn", href: profile.linkedin, icon: Linkedin },
     { label: "Email", href: "mailto:" + profile.email, icon: Mail },
@@ -58,27 +47,20 @@ export function ProfileDock() {
   }
 
   return (
-    <nav
-      aria-label="Profile shortcuts"
-      className="dock"
-      onPointerMove={event => {
-        if (event.pointerType === "mouse") pointer.set(event.clientX);
-      }}
-      onPointerLeave={() => pointer.set(Infinity)}
-    >
+    <nav aria-label="Profile shortcuts" className="dock">
       {links.map(({ label, href, icon: Icon }) => (
-        <DockItem key={label} label={label} pointer={pointer}>
+        <DockItem key={label} label={label}>
           <Link
             className={button}
             href={href}
             aria-label={label}
-            aria-current={href.startsWith("/") && href.replace(/\/$/, "") === currentPath ? "page" : undefined}
+            aria-current={currentLocation(href, currentPath)}
           >
             <Icon size={16} aria-hidden="true" />
           </Link>
         </DockItem>
       ))}
-      <DockItem label="Theme" pointer={pointer}>
+      <DockItem label="Theme">
         <button className={button} type="button" onClick={switchTheme}>
           <span className="sr-only light-label">Switch to light theme</span>
           <span className="sr-only dark-label">Switch to dark theme</span>
