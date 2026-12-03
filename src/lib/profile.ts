@@ -1,5 +1,3 @@
-import { AudioLines, BriefcaseBusiness, ChefHat, Layers3, Link2, Terminal, type LucideIcon } from "lucide-react";
-
 export const profile = {
   name: "Adil Bains",
   email: "adilbains.work@gmail.com",
@@ -17,15 +15,13 @@ export type ProfileEntry = {
   meta: string;
   description?: string;
   href?: string;
-} & (
-  | { icon: LucideIcon; logo?: never }
-  | { logo: string; icon?: never }
-);
+  logo: string;
+};
 
 export const projects: ProfileEntry[] = [
   {
     name: "CampusMatch",
-    icon: BriefcaseBusiness,
+    logo: "/assets/projects/campusmatch.svg",
     color: "gold",
     subtitle: "Internship search and comparison in Telegram",
     meta: "Python · FastAPI",
@@ -33,7 +29,7 @@ export const projects: ProfileEntry[] = [
   },
   {
     name: "Uzip",
-    icon: Link2,
+    logo: "/assets/projects/uzip.svg",
     color: "green",
     subtitle: "Multi-tenant URL shortener and click analytics",
     meta: "Go · Redis · Kafka",
@@ -42,7 +38,7 @@ export const projects: ProfileEntry[] = [
   },
   {
     name: "TaskQueue",
-    icon: Layers3,
+    logo: "/assets/projects/taskqueue.svg",
     color: "blue",
     subtitle: "Distributed queue with priority scheduling",
     meta: "TypeScript · Kafka",
@@ -51,21 +47,21 @@ export const projects: ProfileEntry[] = [
   },
   {
     name: "CommanderD",
-    icon: Terminal,
+    logo: "/assets/projects/commanderd.svg",
     color: "violet",
     subtitle: "Crash-log analysis and fix summaries in GitHub Actions",
     meta: "HackAVENSIS · Runner-up",
   },
   {
     name: "Rasoyee",
-    icon: ChefHat,
+    logo: "/assets/projects/rasoyee.svg",
     color: "peach",
     subtitle: "Kitchen inventory, food recommendations, and ordering",
     meta: "CTRL ALT VIBE · Top 8",
   },
   {
     name: "Garuda",
-    icon: AudioLines,
+    logo: "/assets/projects/garuda.svg",
     color: "teal",
     subtitle: "A digital twin for monitoring piston-engine health",
     meta: "Smart India Hackathon · College level",

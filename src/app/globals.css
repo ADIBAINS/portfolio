@@ -181,8 +181,8 @@ h2 { font-size: 1.25rem; font-weight: 600; line-height: 1.25; letter-spacing: -.
 .row-avatar[data-color="violet"] { background: var(--avatar-violet); }
 .row-avatar[data-color="peach"] { background: var(--avatar-peach); }
 .row-avatar[data-color="teal"] { background: var(--avatar-teal); }
-.row-avatar:has(.institute-logo) { background: white; }
-.institute-logo { width: 91%; height: 91%; object-fit: contain; }
+.row-avatar[data-color="neutral"] { background: white; }
+.row-avatar img { width: 91%; height: 91%; object-fit: contain; }
 .row-text { grid-area: text; }
 .row-title, .row-subtitle { display: block; }
 .row-title { display: flex; align-items: center; gap: .25rem; font-size: .875rem; font-weight: 600; line-height: 1.25; }

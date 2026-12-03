@@ -5,11 +5,7 @@ import type { ProfileEntry } from "@/lib/profile";
 export function ProfileRow({ entry }: { entry: ProfileEntry }) {
   const icon = (
     <span className="row-avatar" data-color={entry.color} aria-hidden="true">
-      {entry.logo !== undefined ? (
-        <Image className="institute-logo" src={entry.logo} width={44} height={44} alt="" />
-      ) : (
-        <entry.icon size={24} strokeWidth={2.2} />
-      )}
+      <Image src={entry.logo} width={44} height={44} alt="" />
     </span>
   );
   const text = (
