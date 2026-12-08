@@ -28,10 +28,14 @@ export default function HomePage() {
       <section aria-labelledby="about">
         <h2 id="about">About</h2>
         <div className="prose">
-          <p>I’m a CS student at MSIT in Delhi. I build search tools and backend systems.</p>
-          <p>Recent projects range from finding internships in Telegram to recovering jobs when a worker goes offline.</p>
+          <p>I’m a CS student at MSIT in Delhi, and I love backend engineering and DevOps. I like building APIs and background workers, then figuring out how to deploy them and keep them running.</p>
           <p><Link href="/quotes/">My favorite quotes</Link> · <Link href="/blog/">Blog</Link></p>
         </div>
+      </section>
+
+      <section aria-labelledby="work">
+        <h2 id="work">work experience</h2>
+        <p className="work-preview"><strong>Next up</strong><span>An internship is on the horizon.</span></p>
       </section>
 
       <section aria-labelledby="projects">

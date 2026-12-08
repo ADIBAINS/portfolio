@@ -46,25 +46,13 @@ export const projects: ProfileEntry[] = [
     description: "Workers use renewable locks. If one goes offline, the scheduler can recover its jobs and retry them with backoff.",
   },
   {
-    name: "CommanderD",
-    logo: "/assets/projects/commanderd.svg",
-    color: "violet",
-    subtitle: "Crash-log analysis and fix summaries in GitHub Actions",
-    meta: "HackAVENSIS · Runner-up",
-  },
-  {
-    name: "Rasoyee",
-    logo: "/assets/projects/rasoyee.svg",
-    color: "peach",
-    subtitle: "Kitchen inventory, food recommendations, and ordering",
-    meta: "CTRL ALT VIBE · Top 8",
-  },
-  {
     name: "Garuda",
     logo: "/assets/projects/garuda.svg",
     color: "teal",
-    subtitle: "A digital twin for monitoring piston-engine health",
+    subtitle: "A digital twin for monitoring a simulated aircraft piston engine",
     meta: "Smart India Hackathon · College level",
+    href: profile.github + "/garuda",
+    description: "Garuda runs simulated and replayed CAN-FD telemetry through the same pipeline to track engine health. It combines rules and machine learning to score engine health and flag anomalies, then streams the results to a 3D dashboard over a FastAPI WebSocket.",
   },
 ];
 

@@ -151,6 +151,19 @@ h2 { font-size: 1.25rem; font-weight: 600; line-height: 1.25; letter-spacing: -.
   text-underline-offset: .17em;
 }
 
+.work-preview {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .25rem .75rem;
+  margin-top: .875rem;
+  padding-inline-start: .75rem;
+  border-inline-start: 1px solid var(--border);
+  color: var(--muted-foreground);
+  font-size: .875rem;
+}
+.work-preview strong { color: var(--foreground); font-weight: 600; }
+
 .profile-list {
   display: grid;
   gap: .75rem;
