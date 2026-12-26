@@ -183,6 +183,7 @@ h2 { font-size: 1.25rem; font-weight: 700; line-height: 1.25; letter-spacing: -.
   content: "·";
   margin-right: .5rem;
 }
+[aria-labelledby="work"] .row-subtitle { text-wrap: balance; }
 [data-theme="dark"] [aria-labelledby="work"] .row-subtitle { color: #fff; }
 .profile-list {
   display: grid;
@@ -211,7 +212,15 @@ h2 { font-size: 1.25rem; font-weight: 700; line-height: 1.25; letter-spacing: -.
 .row-avatar img { width: 91%; height: 91%; object-fit: contain; }
 [aria-labelledby="projects"] .row-avatar { background: #141416; }
 [aria-labelledby="projects"] .row-avatar img { width: 100%; height: 100%; }
-[aria-labelledby="work"] .row-avatar img { width: 68%; height: 68%; }
+/* The AceCloud symbol occupies the upper left of the official 2418 × 712 logo. */
+.row-avatar img[src="/assets/acecloud-rtds.png"] {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+  clip-path: polygon(0 0, 64% 0, 64% 52%, 75% 64%, 75% 76%, 0 76%);
+  transform: translate(13%, 11%);
+}
 .row-title {
   grid-area: title;
   display: flex;

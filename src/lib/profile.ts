@@ -22,8 +22,8 @@ export type ProfileEntry = {
 export const experience: ProfileEntry[] = [
   {
     name: "AceCloud",
-    logo: "/assets/acecloud.png",
-    subtitle: "DevOps Engineer | Intern",
+    logo: "/assets/acecloud-rtds.png",
+    subtitle: "Cloud DevOps Engineer Intern · Platform Engineering",
     tagline: "Seeing the cloud from the server side.",
     meta: "Jan 2027 – Present",
   },
