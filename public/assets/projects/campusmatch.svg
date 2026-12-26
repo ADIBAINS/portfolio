@@ -13,7 +13,8 @@
       <stop stop-color="#73948e"/><stop offset=".6" stop-color="#27413f"/><stop offset="1" stop-color="#475956"/>
     </linearGradient>
   </defs>
-  <g transform="rotate(-12 48 48)">
+  <circle cx="48" cy="48" r="48" fill="#000"/>
+  <g transform="translate(48 47) scale(.8) rotate(-12) translate(-48 -48)">
     <rect x="9" y="60" width="78" height="29" rx="12" fill="url(#light)"/>
     <path fill="url(#wall)" d="M17 19Q19 10 29 10H67Q77 10 79 19L87 69Q89 83 75 83H21Q7 83 9 69Z"/>
     <path fill="url(#face)" stroke="url(#rim)" stroke-width="2" d="M17 20Q18 10 29 10H67Q78 10 79 20L82 48Q83 59 71 59H25Q13 59 14 48Z"/>

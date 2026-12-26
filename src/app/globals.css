@@ -210,7 +210,6 @@ h2 { font-size: 1.25rem; font-weight: 700; line-height: 1.25; letter-spacing: -.
 }
 .row-avatar img { width: 91%; height: 91%; object-fit: contain; }
 [aria-labelledby="projects"] .row-avatar { background: #141416; }
-[aria-labelledby="projects"] .row-avatar[data-unmasked] { border-radius: 0; background: transparent; }
 [aria-labelledby="projects"] .row-avatar img { width: 100%; height: 100%; }
 [aria-labelledby="work"] .row-avatar img { width: 68%; height: 68%; }
 .row-title {
