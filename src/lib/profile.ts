@@ -49,6 +49,7 @@ export const projects: ProfileEntry[] = [
   {
     name: "CampusMatch",
     logo: "/assets/projects/campusmatch.svg",
+    githubUrl: profile.github + "/campusmatch",
     subtitle: "Tech job search",
     liveUrl: "https://campusmatch.adibains.me/",
     tagline: "Compare internships without drowning in browser tabs.",
@@ -57,6 +58,7 @@ export const projects: ProfileEntry[] = [
   {
     name: "Garuda",
     logo: "/assets/projects/garuda.svg",
+    githubUrl: profile.github + "/garuda",
     subtitle: "Aircraft engine digital twin",
     tagline: "Catch engine trouble without leaving the ground.",
     meta: "Python · WebSockets",
