@@ -28,9 +28,13 @@ export default function HomePage() {
       <section aria-labelledby="about">
         <h2 id="about">About</h2>
         <div className="prose">
-          <p>I’m Adil Bains. I study CS at MSIT in Delhi and build tools for other developers.</p>
-          <p>I started Uzip to shorten links. The part that hooked me was figuring out how to count clicks without making people wait for the redirect.</p>
-          <p>Outside the terminal, I <Link href="/blog/">write about history</Link> and collect <Link href="/quotes/">lines worth remembering</Link>.</p>
+          <p>Somewhere between debugging containers and reading about collapsed empires.</p>
+          <p>I’m fascinated by how complex systems work, why they fail, and what it takes to keep them running.</p>
+          <p>That applies to both software and civilizations.</p>
+          <p className="flex flex-wrap gap-x-5 gap-y-2">
+            <Link href="/blog/seven-lessons-from-history/">What I took from 10,000 years of history</Link>
+            <Link href="/quotes/">Lines worth remembering</Link>
+          </p>
         </div>
       </section>
 
