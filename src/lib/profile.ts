@@ -2,66 +2,72 @@ export const profile = {
   name: "Adil Bains",
   email: "adilbains.work@gmail.com",
   github: "https://github.com/ADIBAINS",
+  x: "https://x.com/bainstwt",
   linkedin: "https://www.linkedin.com/in/adibains/",
   resume: "/assets/adil-bains-resume.pdf",
   avatar: "/assets/mobius-avatar.webp",
-  skills: ["python", "go", "typescript", "sql", "fastapi", "postgres", "redis", "kafka", "docker", "kubernetes", "aws"],
+  skills: ["go", "python", "typescript", "docker", "kubernetes", "aws", "postgres"],
 };
 
 export type ProfileEntry = {
   name: string;
-  color: "gold" | "green" | "blue" | "violet" | "peach" | "teal" | "neutral";
   subtitle: string;
   meta: string;
-  description?: string;
-  href?: string;
+  tagline?: string;
+  liveUrl?: string;
+  githubUrl?: string;
   logo: string;
 };
 
+export const experience: ProfileEntry[] = [
+  {
+    name: "AceCloud",
+    logo: "/assets/acecloud.png",
+    subtitle: "DevOps Engineer | Intern",
+    tagline: "Seeing the cloud from the server side.",
+    meta: "Jan 2027 – Present",
+  },
+];
+
 export const projects: ProfileEntry[] = [
   {
-    name: "CampusMatch",
-    logo: "/assets/projects/campusmatch.svg",
-    color: "gold",
-    subtitle: "Internship search and comparison in Telegram",
-    meta: "Python · FastAPI",
-    description: "I combined PostgreSQL full-text ranking and pgvector similarity with filters for eligibility, pay, and location. The bot can compare listings and cite excerpts from employers.",
-  },
-  {
     name: "Uzip",
-    logo: "/assets/projects/uzip.svg",
-    color: "green",
-    subtitle: "Multi-tenant URL shortener and click analytics",
+    logo: "/assets/projects/uzip.png",
+    githubUrl: profile.github + "/Uzip",
+    subtitle: "URL shortener",
+    tagline: "A short link with a long memory for clicks.",
     meta: "Go · Redis · Kafka",
-    href: profile.github + "/Uzip",
-    description: "Redis serves repeat redirects, PostgreSQL handles tenant isolation, and Kafka streams click events to ClickHouse after raw IP addresses are removed.",
   },
   {
     name: "TaskQueue",
     logo: "/assets/projects/taskqueue.svg",
-    color: "blue",
-    subtitle: "Distributed queue with priority scheduling",
+    githubUrl: profile.github + "/TaskQueue",
+    subtitle: "Distributed priority job queue",
+    tagline: "If a worker crashes, the job gets a second chance.",
     meta: "TypeScript · Kafka",
-    href: profile.github + "/TaskQueue",
-    description: "Workers use renewable locks. If one goes offline, the scheduler can recover its jobs and retry them with backoff.",
+  },
+  {
+    name: "CampusMatch",
+    logo: "/assets/projects/campusmatch.svg",
+    subtitle: "Tech job search",
+    liveUrl: "https://campusmatch.adibains.me/",
+    tagline: "Compare internships without drowning in browser tabs.",
+    meta: "Python · FastAPI",
   },
   {
     name: "Garuda",
     logo: "/assets/projects/garuda.svg",
-    color: "teal",
-    subtitle: "A digital twin for monitoring a simulated aircraft piston engine",
-    meta: "Smart India Hackathon · College level",
-    href: profile.github + "/garuda",
-    description: "Garuda runs simulated and replayed CAN-FD telemetry through the same pipeline to track engine health. It combines rules and machine learning to score engine health and flag anomalies, then streams the results to a 3D dashboard over a FastAPI WebSocket.",
+    subtitle: "Aircraft engine digital twin",
+    tagline: "Catch engine trouble without leaving the ground.",
+    meta: "Python · WebSockets",
   },
 ];
 
 export const education: ProfileEntry[] = [
   {
-    name: "Maharaja Surajmal Institute of Technology",
+    name: "MSIT, Delhi",
     logo: "/assets/msit-crest.webp",
-    color: "neutral",
-    subtitle: "B.Tech. in Computer Science and Engineering · 9.1 CGPA",
+    subtitle: "B.Tech CSE · 9.1 CGPA",
     meta: "2024 – 2028",
   },
 ];

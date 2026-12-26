@@ -1,11 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-import { DelhiTime } from "@/components/delhi-time";
+import { ArrowUpRight, MapPin } from "lucide-react";
 import { ProfileRow } from "@/components/profile-row";
 import { SubscribeForm } from "@/components/subscribe-form";
 import { Badge } from "@/components/ui/badge";
-import { education, profile, projects } from "@/lib/profile";
+import { education, experience, profile, projects } from "@/lib/profile";
 
 export default function HomePage() {
   return (
@@ -13,7 +12,8 @@ export default function HomePage() {
       <header className="intro">
         <div>
           <h1>Hi, Adil here.</h1>
-          <p><DelhiTime /></p>
+          <p className="role">Platform Engineer</p>
+          <p className="location"><MapPin size={14} aria-hidden="true" /> Delhi, India</p>
         </div>
         <Image
           className="profile-avatar"
@@ -28,19 +28,20 @@ export default function HomePage() {
       <section aria-labelledby="about">
         <h2 id="about">About</h2>
         <div className="prose">
-          <p>I’m a CS student at MSIT in Delhi, and I love backend engineering and DevOps. I like building APIs and background workers, then figuring out how to deploy them and keep them running.</p>
-          <p><Link href="/quotes/">My favorite quotes</Link> · <Link href="/blog/">Blog</Link></p>
+          <p>I’m Adil Bains. I study CS at MSIT in Delhi and build tools for other developers.</p>
+          <p>I started Uzip to shorten links. The part that hooked me was figuring out how to count clicks without making people wait for the redirect.</p>
+          <p>Outside the terminal, I <Link href="/blog/">write about history</Link> and collect <Link href="/quotes/">lines worth remembering</Link>.</p>
         </div>
       </section>
 
       <section aria-labelledby="work">
-        <h2 id="work">work experience</h2>
-        <p className="work-preview"><strong>Next up</strong><span>An internship is on the horizon.</span></p>
+        <h2 id="work">where I clock in</h2>
+        <ul className="profile-list">{experience.map(entry => <ProfileRow key={entry.name} entry={entry} />)}</ul>
       </section>
 
       <section aria-labelledby="projects">
-        <h2 id="projects">things I’ve built</h2>
-        <ul className="profile-list">{projects.map(entry => <ProfileRow key={entry.name} entry={entry} />)}</ul>
+        <h2 id="projects">what I ship after class</h2>
+        <ul className="profile-list">{projects.map(entry => <ProfileRow key={entry.name} entry={entry} project />)}</ul>
       </section>
 
       <section aria-labelledby="education">
@@ -50,8 +51,8 @@ export default function HomePage() {
 
       <section className="updates" aria-labelledby="updates">
         <h2 id="updates">stay updated</h2>
-        <p id="subscribe-help">Request project updates from your email app.</p>
-        <SubscribeForm />
+        <p id="subscribe-help">Get project updates by email.</p>
+        <SubscribeForm emailOnly={!process.env.RESEND_API_KEY || !process.env.RESEND_SEGMENT_ID} />
       </section>
 
       <section aria-labelledby="skills">
@@ -60,9 +61,9 @@ export default function HomePage() {
       </section>
 
       <footer className="contact">
-        <span className="footer-mark" aria-hidden="true"></span>
-        <p>say hello by <a href={"mailto:" + profile.email}>email <ArrowUpRight size={13} aria-hidden="true" /></a></p>
-        <a className="resume-text" href={profile.resume} target="_blank" rel="noopener">résumé <ArrowUpRight size={12} aria-hidden="true" /></a>
+        <p>say hello on <a href={profile.linkedin}>LinkedIn <ArrowUpRight size={14} aria-hidden="true" /></a></p>
+        <a className="contact-email" href={"mailto:" + profile.email}>{profile.email}</a>
+        <Link className="resume-text" href="/resume/">View résumé <ArrowUpRight size={13} aria-hidden="true" /></Link>
       </footer>
     </main>
   );

@@ -5,8 +5,8 @@ import { SwipeNavigation } from "@/components/swipe-navigation";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: { default: "Adil Bains", template: "%s · Adil Bains" },
-  description: "Adil Bains, a computer science student in Delhi building backend systems, search tools, and developer software.",
+  title: { default: "Adil Bains · Platform Engineer", template: "%s · Adil Bains" },
+  description: "Adil Bains is a platform engineer in Delhi building backend systems, developer tools, and cloud infrastructure.",
   manifest: "/manifest.webmanifest",
   icons: {
     icon: { url: "/assets/mobius-favicon.png", type: "image/png", sizes: "64x64" },
