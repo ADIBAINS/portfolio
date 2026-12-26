@@ -7,7 +7,7 @@ export function ProfileRow({ entry, project = false }: { entry: ProfileEntry; pr
   const meta = <span className="row-meta">{entry.meta}</span>;
   const summary = (
     <>
-      <span className="row-avatar" aria-hidden="true">
+      <span className="row-avatar" data-unmasked={entry.preserveShape} aria-hidden="true">
         <Image src={entry.logo} width={44} height={44} alt="" />
       </span>
       <span className="row-title">

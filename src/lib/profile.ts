@@ -17,6 +17,7 @@ export type ProfileEntry = {
   liveUrl?: string;
   githubUrl?: string;
   logo: string;
+  preserveShape?: boolean;
 };
 
 export const experience: ProfileEntry[] = [
@@ -41,6 +42,7 @@ export const projects: ProfileEntry[] = [
   {
     name: "TaskQueue",
     logo: "/assets/projects/taskqueue.svg",
+    preserveShape: true,
     githubUrl: profile.github + "/TaskQueue",
     subtitle: "Distributed priority job queue",
     tagline: "If a worker crashes, the job gets a second chance.",
@@ -49,6 +51,7 @@ export const projects: ProfileEntry[] = [
   {
     name: "CampusMatch",
     logo: "/assets/projects/campusmatch.svg",
+    preserveShape: true,
     subtitle: "Tech job search",
     liveUrl: "https://campusmatch.adibains.me/",
     tagline: "Compare internships without drowning in browser tabs.",
