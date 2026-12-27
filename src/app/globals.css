@@ -263,7 +263,7 @@ h2 { font-size: 1.25rem; font-weight: 700; line-height: 1.25; letter-spacing: -.
   grid-template-columns: minmax(0, 1fr) auto;
   gap: .5rem;
   max-width: 28rem;
-  margin: .875rem 0 0;
+  margin: .875rem auto 0;
 }
 .subscribe-form input {
   min-width: 0;
@@ -275,6 +275,7 @@ h2 { font-size: 1.25rem; font-weight: 700; line-height: 1.25; letter-spacing: -.
 }
 .subscribe-form input::placeholder { color: var(--muted-foreground); }
 .subscribe-form button {
+  font-size: 1rem;
   background: var(--primary);
   color: var(--primary-foreground);
 }
@@ -287,8 +288,10 @@ h2 { font-size: 1.25rem; font-weight: 700; line-height: 1.25; letter-spacing: -.
   margin-top: .75rem;
   list-style: none;
 }
-.skills li { display: flex; }
+.skills li { display: flex; flex: 1 0 auto; }
 .skills [data-slot="badge"] {
+  width: 100%;
+  justify-content: center;
   background: var(--foreground);
   color: var(--background);
   border-color: transparent;
@@ -447,6 +450,12 @@ body::after {
   .entry-description { margin-left: 3.375rem; font-size: .8125rem; }
   .role { font-size: .9375rem; }
   .location { gap: .375rem; font-size: .75rem; }
+}
+@media (max-width: 33.5rem) {
+  /* Keep four skills on the first line and three on the second. */
+  .skills li { flex-basis: 20%; }
+  .skills [data-slot="badge"] { padding-inline: .375rem; }
+  .subscribe-form button { font-size: .875rem; }
 }
 @media (max-width: 23rem) {
   .site-page { width: calc(100% - 2.5rem); }
